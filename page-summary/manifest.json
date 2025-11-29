@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "NanoBrief 網頁摘要",
+  "version": "1.0.0",
+  "description": "使用 Chrome 內建 AI 摘要目前頁面並整理行動建議。",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["sidePanel", "scripting", "activeTab", "tabs"],
+  "optional_permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html",
+    "enabled": true
+  },
+  "action": {
+    "default_title": "開啟 NanoBrief",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  }
+}

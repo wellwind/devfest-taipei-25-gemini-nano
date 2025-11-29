@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome 內建 AI Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Chrome 內建 AI 實驗室</h1>
+        <p>
+          單一頁面示範 Chrome 138+ 內建 AI API：語言偵測、翻譯、摘要，以及 Prompt API 聊天輔助。
+        </p>
+        <button id="themeToggle" class="ghost" type="button" aria-label="切換主題">切換主題</button>
+        <div id="env-warning" class="banner" hidden>
+          <span class="icon">⚠️</span>
+          <span>
+            偵測到此環境缺少必要 API。請於桌機版 Chrome 138+（符合硬體需求）測試。
+          </span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>語言偵測與翻譯</h2>
+          <p>Language Detector + Translator API</p>
+        </div>
+        <label class="field">
+          <span>輸入文字內容</span>
+          <textarea id="inputText" rows="6" placeholder="輸入任何語言的段落..."></textarea>
+        </label>
+        <button id="detectTranslateBtn" class="primary">偵測語言並翻譯成繁體中文</button>
+        <div class="progress" id="translateProgress" hidden>
+          <progress value="0" max="1"></progress>
+          <span class="progress-label">下載模型中...</span>
+        </div>
+        <div id="detectionResult" class="card" hidden></div>
+        <div id="translationResult" class="card" hidden></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>內容摘要實驗</h2>
+          <p>Summarizer API</p>
+        </div>
+        <div class="grid">
+          <label class="field">
+            <span>摘要樣式</span>
+            <select id="summaryType">
+              <option value="key-points">重點條列</option>
+              <option value="tldr">TL;DR</option>
+              <option value="headline">標題</option>
+              <option value="teaser">Teaser</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>摘要長度</span>
+            <select id="summaryLength">
+              <option value="short">短</option>
+              <option value="medium" selected>中</option>
+              <option value="long">長</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>原始內容</span>
+          <textarea id="summarySource" rows="6" placeholder="貼上長篇內容以測試摘要..."></textarea>
+        </label>
+        <button id="summarizeBtn" class="primary">產生摘要</button>
+        <div class="progress" id="summarizeProgress" hidden>
+          <progress value="0" max="1"></progress>
+          <span class="progress-label">下載模型中...</span>
+        </div>
+        <div id="summaryResult" class="card" hidden></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Gemini Nano 小聊</h2>
+          <p>Prompt API（LanguageModel）</p>
+        </div>
+        <div id="chatUnsupported" class="info" hidden>
+          Prompt API 尚未在此環境開放，請於支援的桌機版 Chrome 測試。
+        </div>
+        <div id="chatArea">
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+          <div class="progress" id="chatProgress" hidden>
+            <progress value="0" max="1"></progress>
+            <span class="progress-label">下載模型中...</span>
+          </div>
+          <label class="field">
+            <span>輸入訊息</span>
+            <textarea id="chatInput" rows="3" placeholder="告訴 Gemini Nano 你想做什麼..."></textarea>
+          </label>
+          <div class="actions">
+            <button id="sendChatBtn" class="primary">送出</button>
+            <button id="resetChatBtn" class="ghost">重新開始</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          參考文件：Chrome for Developers — Built-in AI、Get Started、Translator、Language Detector、Summarizer、Prompt API（繁體中文）。
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

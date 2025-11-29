@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <title>NanoTutor 英語教練</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main>
+      <section id="consentCard" class="card notice" role="region" aria-labelledby="consentTitle">
+        <div class="card-header">
+          <h2 id="consentTitle">資料使用說明</h2>
+          <span class="badge accent">Privacy</span>
+        </div>
+        <div class="markdown" aria-live="polite">
+          <p>本擴充功能僅在您按下「擷取選取內容」後，讀取您在分頁中<strong>手動選取的文字</strong>，並在本機透過 Gemini Nano 模型進行翻譯與教學分析。資料不會上傳至遠端伺服器，也不會被永久儲存。</p>
+          <p>若您不同意，請勿啟用擷取功能。詳細說明可透過下方連結再次閱讀。</p>
+          <p>
+            <a id="privacyPolicyLink" href="https://github.com/wellwind/chrome-extension-policy/blob/main/nano-tutor/PRIVACY_POLICY.md" rel="noopener" target="_blank">檢視隱私權政策</a>
+          </p>
+          <p id="consentStatus" class="consent-status" hidden role="status">您已同意資料使用說明。若要撤回，可在瀏覽器設定中清除擴充功能資料或重新安裝本擴充功能。</p>
+        </div>
+        <div class="actions">
+          <button id="acceptConsentBtn" type="button">我了解並同意</button>
+        </div>
+      </section>
+      <header class="hero">
+        <div class="hero-text">
+          <h1>NanoTutor 英語教練</h1>
+          <p>選取頁面上的英文片段，即可取得中文翻譯、重點單字與文法解析，還能進一步提問。</p>
+        </div>
+        <div class="hero-actions">
+          <button id="themeToggle" class="ghost" type="button" aria-label="切換主題">切換主題</button>
+          <button id="analyzeBtn" disabled>擷取選取內容</button>
+        </div>
+      </header>
+
+      <div class="progress" id="loadingIndicator" hidden>
+        <progress value="0" max="1"></progress>
+        <span class="progress-label">模型準備中...</span>
+      </div>
+
+      <section id="selectionCard" class="card" hidden>
+        <div class="card-header">
+          <h2>原始內容</h2>
+          <span class="badge">Selected Text</span>
+        </div>
+        <div id="selectedText" class="markdown"></div>
+      </section>
+
+      <section id="translationCard" class="card" hidden>
+        <div class="card-header">
+          <h2>中文翻譯</h2>
+          <span class="badge warm">Translator API</span>
+        </div>
+        <div id="translationText" class="markdown"></div>
+      </section>
+
+      <section id="learningCard" class="card" hidden>
+        <div class="card-header">
+          <h2>詞彙與文法亮點</h2>
+          <span class="badge">Learning Focus</span>
+        </div>
+        <div class="learning-tabs" role="tablist" aria-label="詞彙與文法亮點">
+          <button type="button" class="learning-tab is-active" role="tab" id="learning-tab-vocabulary" aria-controls="learning-panel-vocabulary" aria-selected="true" data-learning-tab="vocabulary">重點單字</button>
+          <button type="button" class="learning-tab" role="tab" id="learning-tab-grammar" aria-controls="learning-panel-grammar" aria-selected="false" data-learning-tab="grammar">文法觀察</button>
+        </div>
+        <div class="learning-panels">
+          <div class="learning-panel" id="learning-panel-vocabulary" role="tabpanel" aria-labelledby="learning-tab-vocabulary" data-learning-panel="vocabulary">
+            <ol id="vocabularyList" class="insight-list"></ol>
+          </div>
+          <div class="learning-panel" id="learning-panel-grammar" role="tabpanel" aria-labelledby="learning-tab-grammar" data-learning-panel="grammar" hidden>
+            <ol id="grammarList" class="insight-list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="teachingCard" class="card" hidden>
+        <div class="card-header">
+          <h2>學習建議</h2>
+          <span class="badge accent">Teaching Tips</span>
+        </div>
+        <div id="teachingContent" class="markdown"></div>
+      </section>
+
+      <section id="chatCard" class="card chat" hidden>
+        <div class="card-header">
+          <h2>進一步提問</h2>
+          <span class="badge">Gemini Nano Chat</span>
+        </div>
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <div class="progress chat-progress" id="chatProgress" hidden>
+          <progress value="0" max="1"></progress>
+          <span class="progress-label">思考中...</span>
+        </div>
+        <label class="field">
+          <span>輸入問題或練習需求</span>
+          <textarea id="chatInput" rows="3" placeholder="例如：請用這些單字出更多例句、解釋動詞片語的用法..."></textarea>
+        </label>
+        <div class="actions">
+          <button id="sendChatBtn">送出</button>
+          <button id="resetChatBtn" class="ghost">重新開始對話</button>
+        </div>
+      </section>
+
+      <section class="card muted" id="statusCard">
+        <div class="card-header">
+          <h2>執行紀錄</h2>
+        </div>
+        <div id="statusLog" class="log"></div>
+      </section>
+    </main>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

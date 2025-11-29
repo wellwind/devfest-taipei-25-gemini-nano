@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <title>NanoBrief 網頁摘要</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="hero-text">
+          <h1>NanoBrief 網頁摘要</h1>
+          <p>整理目前頁面重點與下一步建議。</p>
+        </div>
+        <div class="hero-actions">
+          <button id="themeToggle" class="ghost" type="button" aria-label="切換主題">切換主題</button>
+          <button id="summarizeBtn">摘要目前頁面</button>
+          <button id="screenshotBtn" class="secondary">截圖並解析</button>
+        </div>
+      </header>
+
+      <div class="progress" id="downloadProgress" hidden>
+        <progress max="1" value="0"></progress>
+        <span class="progress-label">模型下載中...</span>
+      </div>
+      <div class="progress" id="captureProgress" hidden>
+        <progress max="1" value="0"></progress>
+        <span class="progress-label">截圖準備中...</span>
+      </div>
+
+      <section id="summaryCard" class="card" hidden>
+        <div class="card-header">
+          <h2>頁面摘要</h2>
+          <span class="badge">Gemini Nano</span>
+        </div>
+        <div id="summaryOutput" class="markdown summary-scroll"></div>
+        <div id="screenshotInline" class="shot-inline" hidden>
+          <div class="shot-inline__media">
+            <img id="screenshotPreview" alt="截圖預覽" />
+          </div>
+          <div class="shot-inline__text">
+            <h3>AI 讀取文字</h3>
+            <pre id="screenshotText" class="scrape"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="actionsCard" class="card" hidden>
+        <div class="card-header">
+          <h2>建議行動</h2>
+          <span class="badge warm">Next Steps</span>
+        </div>
+        <ol id="actionsList" class="action-list"></ol>
+      </section>
+
+      <section id="chatCard" class="card chat" hidden>
+        <div class="card-header">
+          <h2>進一步提問</h2>
+          <span class="badge">Gemini Nano Chat</span>
+        </div>
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <div class="progress chat-progress" id="chatProgress" hidden>
+          <progress max="1" value="0"></progress>
+          <span class="progress-label">助理思考中...</span>
+        </div>
+        <label class="field">
+          <span>輸入問題或練習需求</span>
+          <textarea id="chatInput" rows="3" placeholder="例如：請問這個摘要的第 2 點可以如何展開？"></textarea>
+        </label>
+        <div class="actions">
+          <button id="sendChatBtn">送出</button>
+          <button id="resetChatBtn" class="ghost">重新開始對話</button>
+        </div>
+      </section>
+
+      <section class="card muted">
+        <div class="card-header">
+          <h2>狀態紀錄</h2>
+        </div>
+        <div id="statusLog" class="log"></div>
+      </section>
+    </main>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
